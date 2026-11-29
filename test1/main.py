@@ -1,5 +1,6 @@
 import random
 from midiutil import MIDIFile
+import rhythm
 
 MF = MIDIFile(1)  # One track
 
@@ -15,9 +16,12 @@ NOTES = [60, 62, 64, 67, 69] # C Major pentatonic scale
 
 MF.addTempo(TRACK, TIME, TEMPO)
 
-for note in range(16):  # Create a sequence of 16 notes
-    MF.addNote(TRACK, CHANNEL, random.choice(NOTES), TIME, DURATION, VOLUME)
-    TIME += random.choice([DURATION, DURATION * 2])  # Move to the next time step
+rythmList = rhythm.generate_rhythm(beat=4, bars=4)  # Generate rhythm for 4 bars
+
+for bar in rythmList:
+    for note in bar:
+        MF.addNote(TRACK, CHANNEL, random.choice(NOTES), TIME, note, VOLUME)
+        TIME += note  # Move to the next time step
 
 with open("output.mid", "wb") as output_file:
     MF.writeFile(output_file)
