@@ -1,27 +1,43 @@
 import random
 from midiutil import MIDIFile
+import chords
 import rhythm
 
 MF = MIDIFile(1)  # One track
 
 TRACK = 0
 CHANNEL = 0
+CHORD_CHANNEL = 1
 TIME = 0  # Start time
 DURATION = 1 # Duration of each note in beats
 
 VOLUME = 100  # 0-127, as per the MIDI standard
-TEMPO = 128
+TEMPO = random.choice([90, 100, 110, 120, 130])  # Randomly choose a tempo between 90 and 130 BPM
 
-NOTES = [60, 62, 64, 67, 69] # C Major pentatonic scale
+C_MAJOR = [60, 62, 64, 65, 67, 69, 71, 72]
+C_MINOR = [60, 62, 63, 65, 67, 68, 70, 72]
+F_MINOR = [65, 67, 68, 70, 72, 73, 75, 77]
+B_MAJOR = [71, 73, 75, 76, 78, 80, 82, 83]
 
 MF.addTempo(TRACK, TIME, TEMPO)
 
-rythmList = rhythm.generate_rhythm(beat=4, bars=4)  # Generate rhythm for 4 bars
+SCALE = random.choice([C_MAJOR, C_MINOR, F_MINOR, B_MAJOR])  # Randomly choose a scale
 
-for bar in rythmList:
+chord_progression = chords.generate_chord_progression(SCALE, length=32)  # Generate chord progression for 32 bars
+rhythmList = rhythm.generate_rhythm(beat=4, bars=32)  # Generate rhythm for 32 bars
+
+for bar in rhythmList:
     for note in bar:
-        MF.addNote(TRACK, CHANNEL, random.choice(NOTES), TIME, note, VOLUME)
+        MF.addNote(TRACK, CHANNEL, random.choice(SCALE), TIME, note, VOLUME)
         TIME += note  # Move to the next time step
+
+TIME = 0  # Reset time for chord progression
+
+for chord in chord_progression:
+    for note in chord:
+        MF.addNote(TRACK, CHORD_CHANNEL, note, TIME, DURATION * 4, int(VOLUME / 1.5))
+    TIME += DURATION * 4  # Move to the next time step
 
 with open("output.mid", "wb") as output_file:
     MF.writeFile(output_file)
+    print("MIDI file 'output.mid' has been generated successfully.")
