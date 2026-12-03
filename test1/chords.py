@@ -8,9 +8,11 @@ def generate_chord_progression(scale, length=4):
     for _ in range(length):
         seventh = random.choice([True, False])  # Randomly decide if the chord has a seventh
         root_index = random.randrange(len(scale_degrees))
+        bass_note = extended_scale[root_index] - 12
         if seventh:
-            chord = [extended_scale[root_index + 2 * degree] for degree in range(4)]  # 7th chord
+            chord = [extended_scale[root_index + 2 * degree] for degree in range(4)]
         else:
-            chord = [extended_scale[root_index + 2 * degree] for degree in range(3)]  # Triad
+            chord = [extended_scale[root_index + 2 * degree] for degree in range(3)]
+        chord.append(bass_note)
         chords.append(chord)
     return chords
