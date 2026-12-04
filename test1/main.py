@@ -2,7 +2,7 @@ import random
 from midiutil import MIDIFile
 import chords
 import rhythm
-import motifs
+from melody import generate_melody
 
 MF = MIDIFile(1)  # One track
 
@@ -25,18 +25,9 @@ MF.addTempo(TRACK, TIME, TEMPO)
 SCALE = random.choice([C_MAJOR, C_MINOR, F_MINOR, B_MAJOR])  # Randomly choose a scale
 
 chordProgression = chords.generate_chord_progression(SCALE, length=32)  # Generate chord progression for 32 bars
-melody1 = motifs.generate_melody()  # Generate a melody using motifs
-melody2 = motifs.generate_melody()  # Generate another melody using motifs
 
-for i in range(len(chordProgression) // (len(melody1) + len(melody2))):
-    for bar in melody1:
-        for note in bar:
-            MF.addNote(TRACK, CHANNEL, random.choice(SCALE), TIME, note, VOLUME)
-            TIME += note  # Move to the next time step
-    for bar in melody2:
-        for note in bar:
-            MF.addNote(TRACK, CHANNEL, random.choice(SCALE), TIME, note, VOLUME)
-            TIME += note  # Move to the next time step
+TIME = generate_melody(MF, SCALE, TRACK, CHANNEL, VOLUME, TIME)
+TIME = generate_melody(MF, SCALE, TRACK, CHANNEL, VOLUME, TIME)
 
 TIME = 0  # Reset time for chord progression
 

@@ -3,7 +3,7 @@ import random
 def generate_chord_progression(scale, length=4):
     chords = []
     scale_degrees = scale[:-1]
-    extended_scale = scale_degrees + [note + 12 for note in scale_degrees]
+    extended_scale = scale_degrees + [note - 12 for note in scale_degrees]
 
     for _ in range(length):
         seventh = random.choice([True, False])  # Randomly decide if the chord has a seventh
