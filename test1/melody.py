@@ -23,6 +23,10 @@ def generate_melody(midiFile, scale, TRACK=0, CHANNEL=0, VOLUME=100, TIME=0):
 
     for bar in melodyList1:
         for note in bar:
+            if note == 0:
+                TIME += 0.5  # Rest length chosen in rhythm.py
+                continue
+
             pitch = random.choice(scale)
             melodyPitches1.append(pitch)
             midiFile.addNote(TRACK, CHANNEL, pitch, TIME, note, VOLUME)
@@ -30,6 +34,10 @@ def generate_melody(midiFile, scale, TRACK=0, CHANNEL=0, VOLUME=100, TIME=0):
 
     for bar in melodyList2:
         for note in bar:
+            if note == 0:
+                TIME += 0.5  # Rest length chosen in rhythm.py
+                continue
+
             pitch = random.choice(scale)
             midiFile.addNote(TRACK, CHANNEL, pitch, TIME, note, VOLUME)
             TIME += note
@@ -37,6 +45,10 @@ def generate_melody(midiFile, scale, TRACK=0, CHANNEL=0, VOLUME=100, TIME=0):
     pitch_index = 0
     for bar in melodyList1:
         for note in bar:
+            if note == 0:
+                TIME += 0.5
+                continue
+
             pitch = melodyPitches1[pitch_index]
             midiFile.addNote(TRACK, CHANNEL, pitch, TIME, note, VOLUME)
             TIME += note
@@ -44,6 +56,10 @@ def generate_melody(midiFile, scale, TRACK=0, CHANNEL=0, VOLUME=100, TIME=0):
 
     for bar in melodyList3:
         for note in bar:
+            if note == 0:
+                TIME += 0.5  # Rest length chosen in rhythm.py
+                continue
+
             pitch = random.choice(scale)
             midiFile.addNote(TRACK, CHANNEL, pitch, TIME, note, VOLUME)
             TIME += note

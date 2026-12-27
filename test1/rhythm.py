@@ -16,7 +16,9 @@ def generate_rhythm(beat = 4, bars = 0):
             elif choice == 3 and beat >= 1:
                 barList.append(1)  # Half note
                 beat -= 1
-        
+            elif choice == 4 and beat >= 0.5:
+                barList.append(0)  # Rest
+                beat -= 0.5
         rhythmList.append(barList)
         beat = 4  # Reset beat for the next bar
 

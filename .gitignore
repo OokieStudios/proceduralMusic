@@ -15,3 +15,8 @@ Music Training Data/melody7.mid
 Music Training Data/melody8.mid
 Music Training Data/melody9.mid
 Music Training Data/music_model.npz
+output.mid
+test1/__pycache__/chords.cpython-315.pyc
+test1/__pycache__/melody.cpython-315.pyc
+test1/__pycache__/rhythm.cpython-315.pyc
+test1/__pycache__/chords.cpython-315.pyc
